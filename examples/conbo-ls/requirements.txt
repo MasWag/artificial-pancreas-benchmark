@@ -1,0 +1,31 @@
+# ConBO-LS example: packages added on top of requirements/py312-lock.txt, installed with
+# --no-deps (see install.sh and README.md, "Installation").
+
+# ConBO (package LSemiBO) itself: upstream, unmodified, at the revision pinned by ARCH-COMP 2024
+LSemiBO @ git+https://github.com/cpslab-asu/ConBO@532c4cd033dc373bf81b6505ea3389e7a4860b22
+# ConBO's optimizer interface (ConBO is written against this psy-taliro release)
+psy-taliro==1.0.0b9
+attrs==26.1.0
+# imported by ConBO but not declared in its pyproject.toml
+scikit-learn==1.9.1
+joblib==1.6.0
+threadpoolctl==3.8.0
+narwhals==2.30.0
+pyswarms==1.3.0
+future==1.0.0
+pyyaml==6.0.4
+# ARCH-COMP 2024 GP surrogate (gpr_external.py); versions from the ARCH-COMP poetry.lock
+# (it needs botorch.fit_gpytorch_model, removed after botorch 0.11)
+botorch==0.10.0
+gpytorch==1.11
+linear-operator==0.5.1
+jaxtyping==0.3.11
+wadler-lindig==0.1.8
+typeguard==2.13.3
+multipledispatch==1.0.0
+pyro-ppl==1.9.2
+pyro-api==0.1.2
+opt-einsum==3.4.0
+# gpr_external.py imports partx.gprInterface; revision pinned by the ARCH-COMP poetry.lock
+partx @ git+https://github.com/cpslab-asu/part-x@f296c4036308e230bffd85b5b0961afab0031c0f
+treelib==1.6.4

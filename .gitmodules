@@ -1,0 +1,3 @@
+[submodule "examples/conbo-ls/ARCH-Comp-2024-Repeatability"]
+	path = examples/conbo-ls/ARCH-Comp-2024-Repeatability
+	url = https://github.com/cpslab-asu/ARCH-Comp-2024-Repeatability.git
