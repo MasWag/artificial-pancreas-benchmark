@@ -4,12 +4,11 @@ This directory demonstrates how to use
 [FalCAuN](https://github.com/MasWag/FalCAuN) with the
 [artificial-pancreas benchmark](../../README.md). It contains the Jep
 initialization script `apbench_sul.py` and the Clojure experiment
-`case_study.clj`.
+`case_study.clj`, together with the meal-input DFA in `admissible_language.clj`.
 
-**Scope.** This is an integration example, not yet a complete run of the
-reference constrained workload. In particular, the current Clojure
-example does not enforce cumulative meal-intake constraints and
-checks only four of the six default STL properties.
+**Scope.** The Clojure example enforces the reference workload's meal-intake
+constraints within its finite input alphabet and checks four of the six default
+STL properties using 30-minute interval summaries.
 
 ## Python SUL interface
 
@@ -39,6 +38,11 @@ export JEP_JAVA_LIBRARY_PATH="$PWD/.venv/lib/python3.12/site-packages/jep"
 export PYTHONEXECUTABLE="$PWD/.venv/bin/python"
 ```
 
+Use a FalCAuN checkout including commit `b5672368` (Generate admissible
+equivalence tests, #449) or later, and build/install its Maven artifacts as
+described in the FalCAuN README. The example uses the five-argument
+`NumericSULVerifier` constructor accepting an `AdmissibleLanguage`.
+
 From the `example/clojure` directory of a FalCAuN checkout (where
 `common.clj` and `project.clj` are located), run:
 
@@ -47,23 +51,53 @@ export APBENCH_EXAMPLE_DIR=/path/to/artificial-pancreas-benchmark/examples/falca
 lein exec -p "$APBENCH_EXAMPLE_DIR/case_study.clj"
 ```
 
-The example uses 24 logical steps (30 minutes each by default), and
+The example generates equivalence tests of up to 24 logical steps by default
+(30 minutes each). Set `APBENCH_SIGNAL_LENGTH` to a positive number of steps
+to explore other signal lengths, including lengths above 24. The example uses
 the following finite input mapping and output thresholds:
 
 ```clojure
 (def input-mapper (InputMapperReader/make [[0.0 40.0 80.0]]))
+(def glucose-min-thresholds (mapv #(Math/nextDown (double %)) [54.0 70.0]))
 (def output-mapper-reader
-  (OutputMapperReader. [[180.0 250.0] [54.0 70.0] [250.0 300.0] [1.0] [nil] [nil]]))
+  (OutputMapperReader. [[nil] (conj glucose-min-thresholds 250.0) [300.0] [nil] [nil] [nil]]))
 ```
 
-The finite alphabet is a FalCAuN configuration choice, not part of
-the benchmark's continuous reference input specification. A finite
-input mapper also does not impose the rolling 120 g or total 300 g
-intake constraints. These must be represented separately (for
-example by a finite-state input-constraint monitor or appropriate
-assumptions). Membership queries may explore inadmissible sequences,
-but these cannot count as counterexamples for the constrained
-benchmark.
+The minimum-glucose thresholds use the preceding representable doubles so
+that FalCAuN's strict `>` comparison expresses the inclusive lower bounds
+of 54 and 70 mg/dL for double-valued outputs. A 250 mg/dL minimum threshold
+and a 300 mg/dL maximum threshold complete the abstraction for the four STL
+properties. Ignoring the other outputs in the mapper keeps the symbolic
+alphabet small for LTSmin, while the SUL still returns all six outputs.
+
+The finite alphabet is a FalCAuN configuration choice within the benchmark's
+continuous reference input specification. `meal-input-language` builds a
+prefix-closed `DFAAdmissibleLanguage` over the mapper's abstract symbols. Each
+state tracks total meal intake and the previous three meal amounts. A
+transition is available only if the next meal maintains the 80 g per-interval,
+120 g rolling four-interval, and 300 g cumulative limits. These intake limits
+apply across the entire sequence, including sequences longer than 24 intervals.
+The DFA permits arbitrary lengths through zero-meal transitions.
+
+FalCAuN uses `LengthMode.BOUNDED` for genetic algorithm candidates, with
+`APBENCH_SIGNAL_LENGTH` as the search bound. A candidate can end earlier if it
+has no admissible continuation. In this language, zero meals can always
+extend an admissible prefix. Membership queries can execute words of any
+admissible length. FalCAuN supplies its reserved undefined output for
+inadmissible membership-query suffixes without executing them on the SUL.
+Counterexamples therefore contain only executed, admissible meal prefixes.
+
+Set `APBENCH_TRACE_DIR` to save the executed traces for independent
+admissibility checks. Use `apbench.admissibility.is_admissible` with
+`prefix=True` and explicit `InputConstraints(horizon_steps=max(24, len(meals)))`
+to check arbitrary-length traces against the same intake limits. Traces of up
+to 24 intervals also meet the length restriction of the reference workload.
+
+Run the DFA boundary tests from the same FalCAuN Clojure directory:
+
+```sh
+lein exec -p "$APBENCH_EXAMPLE_DIR/test_admissible_language.clj"
+```
 
 ## Property and interval semantics
 
