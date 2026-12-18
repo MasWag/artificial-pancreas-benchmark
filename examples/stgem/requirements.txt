@@ -1,0 +1,12 @@
+# stgem example: install on top of the reference environment, stgem itself WITHOUT its dependencies
+#   pip install -r requirements/py312-lock.txt -r examples/stgem/requirements.txt
+#   pip install --no-deps "stgem>=2.1.2" && pip install --no-deps -e .
+# (or stgem from https://github.com/stgem2/stgem or https://gitlab.abo.fi/stc/stgem2, see README.md).
+# stgem pins torch~=2.2, numpy<2, pandas~=2.2 and tensorflow~=2.16, which conflict with the lock
+# file, and antlr4-python3-runtime==4.13.0, which conflicts with RTAMT's 4.7. The example only uses
+# stgem's search components (features, SUT, limits, OGAN), which run with the locked versions;
+# these are the only runtime packages they need beyond the lock file (Python 3.12).
+joblib==1.6.0
+alive-progress==3.3.0
+about-time==4.2.1
+graphemeu==0.7.2
