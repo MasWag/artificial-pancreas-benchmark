@@ -1,7 +1,7 @@
 # stgem integration example
 
 This directory falsifies the [artificial-pancreas benchmark](../../README.md)
-with [stgem](https://github.com/stgem2/stgem) 2.1.2 and its
+with [stgem](https://github.com/stgem2/stgem) and its
 [OGAN](https://doi.org/10.1007/s10515-025-00503-x) test suite generator
 (online generative adversarial networks). It runs the reference constrained
 workload (24 × 30-minute admissible meal inputs) on the benchmark's own
@@ -19,33 +19,26 @@ OGAN test suite generator.
 
 ## Installation
 
-The example needs stgem 2.1.2 or later. Install stgem **without its
-dependencies**: stgem's dependencies `torch~=2.2`, `numpy<2`, `pandas~=2.2`
-and `tensorflow~=2.16` conflict with the benchmark's lock file, and
-`antlr4-python3-runtime==4.13.0` conflicts with the 4.7 runtime that RTAMT
-needs. This example uses only
-stgem's search components (features, limits, SUT and monitor interfaces, the
-OGAN test suite generator), which run with the locked versions and need only
-four packages beyond the lock file:
+Use Python 3.12 and Git. [requirements-stgem.txt](requirements-stgem.txt)
+pins stgem to a commit that includes the [LHS sampling fix](https://github.com/stgem2/stgem/commit/ab2637223021ba3b330ed85032d2729d5b36da94).
+In the `v2.1.4` release, both LHS presets can exhaust their samples when
+multiplying the initial random search proportion by the budget gives a
+noninteger result (for example, 5% of 21 simulations).
+
+Install stgem separately with `--no-deps` because its PyTorch, NumPy, pandas
+and ANTLR requirements conflict with the benchmark environment. The pinned
+commit and the older tag both report version 2.1.4, so `--force-reinstall`
+ensures that an existing installation is replaced. Run these commands from
+the repository root.
 
 ```sh
 pip install -r requirements/py312-lock.txt -r examples/stgem/requirements.txt
-pip install --no-deps "stgem>=2.1.2"
+pip install --no-deps --force-reinstall -r examples/stgem/requirements-stgem.txt
 pip install --no-deps -e .
 ```
 
 On an existing benchmark installation (`pip install -e '.[test]'`), the first
 command can be replaced by `pip install -r examples/stgem/requirements.txt`.
-
-stgem can also be installed from either of its repositories, which have the
-same history: [GitHub](https://github.com/stgem2/stgem) or
-[GitLab](https://gitlab.abo.fi/stc/stgem2), for example at `main` (or at
-the commit of a release, 2.1.2 or later):
-
-```sh
-pip install --no-deps "stgem @ git+https://github.com/stgem2/stgem.git@main"
-pip install --no-deps "stgem @ git+https://gitlab.abo.fi/stc/stgem2.git@main"
-```
 
 ## Usage
 
