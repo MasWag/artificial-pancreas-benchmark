@@ -38,8 +38,8 @@ export JEP_JAVA_LIBRARY_PATH="$PWD/.venv/lib/python3.12/site-packages/jep"
 export PYTHONEXECUTABLE="$PWD/.venv/bin/python"
 ```
 
-Use a FalCAuN checkout including commit `b5672368` (Generate admissible
-equivalence tests, #449) or later, and build/install its Maven artifacts as
+Use a FalCAuN checkout including commit `a683d25e` (composable input
+mappers, #452) or later, and build/install its Maven artifacts as
 described in the FalCAuN README. The example uses the five-argument
 `NumericSULVerifier` constructor accepting an `AdmissibleLanguage`.
 
@@ -57,7 +57,8 @@ to explore other signal lengths, including lengths above 24. The example uses
 the following finite input mapping and output thresholds:
 
 ```clojure
-(def input-mapper (InputMapperReader/make [[0.0 40.0 80.0]]))
+(import '(net.maswag.falcaun.abstraction ScalarInputMapper))
+(def input-mapper (ScalarInputMapper. [0.0 40.0 80.0]))
 (def glucose-min-thresholds (mapv #(Math/nextDown (double %)) [54.0 70.0]))
 (def output-mapper-reader
   (OutputMapperReader. [[nil] (conj glucose-min-thresholds 250.0) [300.0] [nil] [nil] [nil]]))

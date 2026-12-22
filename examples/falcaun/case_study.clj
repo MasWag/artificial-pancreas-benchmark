@@ -20,6 +20,7 @@
 ;; real meal in [0, 80] g. FalCAuN restricts learning to the prefix-closed meal language
 ;; defined in admissible_language.clj (120 g / 2 h and 300 g total, arbitrary length).
 
+(import '(net.maswag.falcaun.abstraction ScalarInputMapper))
 (import '(net.maswag.falcaun.python PythonNumericSUL))
 (import '(net.maswag.falcaun.oracle LengthMode))
 
@@ -33,7 +34,7 @@
   (throw (IllegalArgumentException. "APBENCH_SIGNAL_LENGTH must be positive")))
 (def signal-step 1.0)
 
-(def input-mapper (InputMapperReader/make [[0.0 40.0 80.0]]))
+(def input-mapper (ScalarInputMapper. [0.0 40.0 80.0]))
 ;; FalCAuN supports > and <=. The preceding representable doubles encode
 ;; glucose_min >= 54 and >= 70 exactly for the SUL's double-valued outputs.
 (def glucose-min-thresholds (mapv #(Math/nextDown (double %)) [54.0 70.0]))

@@ -1,4 +1,5 @@
 (require '[clojure.test :refer [deftest is run-tests]])
+(import '(net.maswag.falcaun.abstraction ScalarInputMapper))
 (import '(net.automatalib.word Word))
 
 (load-file "common.clj")
@@ -6,7 +7,7 @@
 (load-file (str example-dir "/admissible_language.clj"))
 
 (defn check-meals [amounts]
-  (let [mapper (make-mapper (InputMapperReader/make [amounts])
+  (let [mapper (make-mapper (ScalarInputMapper. amounts)
                             (OutputMapperReader. [[0.0]]))
         language (meal-input-language mapper)
         symbols (into {} (for [^String symbol (.constructAbstractAlphabet mapper)]
