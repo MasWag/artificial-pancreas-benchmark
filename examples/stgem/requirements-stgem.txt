@@ -1,0 +1,2 @@
+# Install with --no-deps. This revision includes the LHS exhaustion fix.
+stgem @ git+https://github.com/stgem2/stgem.git@386436508843c862183e04cef9f1fbb7fcba8af5

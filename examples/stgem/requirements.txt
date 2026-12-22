@@ -1,0 +1,9 @@
+# Extra packages for stgem's search components on Python 3.12.
+# Install stgem separately to keep the benchmark's locked dependencies.
+#   pip install -r requirements/py312-lock.txt -r examples/stgem/requirements.txt
+#   pip install --no-deps --force-reinstall -r examples/stgem/requirements-stgem.txt
+#   pip install --no-deps -e .
+joblib==1.6.0
+alive-progress==3.3.0
+about-time==4.2.1
+graphemeu==0.7.2
