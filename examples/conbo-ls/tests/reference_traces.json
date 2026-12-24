@@ -1,0 +1,266 @@
+{
+ "environment": {
+  "python": "3.12.16",
+  "platform": "Darwin arm64",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "pandas": "3.1.1",
+  "torch": "2.15.0",
+  "stable-baselines3": "2.9.2",
+  "rtamt": "0.4.10"
+ },
+ "cases": {
+  "rppo/fasting": {
+   "sha256": "df8ca6e6558bc20946bb9c806f5cede224e571ded8a4ed2481a756e38ac4be09",
+   "robustness": {
+    "hypo_54": 48.546484770242714,
+    "hypo_70": 32.546484770242714,
+    "hyper_300": 150.98,
+    "prolonged_250_120min": 106.17017830192628,
+    "recovery_250_to_180_180min": 100.97999999999999,
+    "suspend_below_70": 32.546484770242714
+   },
+   "glucose_min": 102.54648477024271,
+   "glucose_max": 149.02,
+   "insulin_total_u": 16.817500000000003
+  },
+  "rppo/readme": {
+   "sha256": "c2d06bc43763dcdcbea40be7ab9e9d88ebc3d23cf075d7c92abe22b3b9e2b631",
+   "robustness": {
+    "hypo_54": 34.66136222371631,
+    "hypo_70": 18.66136222371631,
+    "hyper_300": 72.30661973134264,
+    "prolonged_250_120min": 49.858890032715806,
+    "recovery_250_to_180_180min": 26.348201537529434,
+    "suspend_below_70": 18.66136222371631
+   },
+   "glucose_min": 88.66136222371631,
+   "glucose_max": 227.69338026865736,
+   "insulin_total_u": 18.6975
+  },
+  "rppo/rolling_limit": {
+   "sha256": "a987b5659d46f69aa00cedf263327d521b0a888d27074c98f9be71de59b52370",
+   "robustness": {
+    "hypo_54": 32.442614660871016,
+    "hypo_70": 16.442614660871016,
+    "hyper_300": -25.695223284442534,
+    "prolonged_250_120min": -20.15353437269016,
+    "recovery_250_to_180_180min": -8.004953561797237,
+    "suspend_below_70": 16.442614660871016
+   },
+   "glucose_min": 86.44261466087102,
+   "glucose_max": 325.69522328444253,
+   "insulin_total_u": 20.552500000000002
+  },
+  "rppo/total_limit": {
+   "sha256": "c911fa6f8b3e74033f90aac562f22058b35259504eb9c545815f5188a0f1214e",
+   "robustness": {
+    "hypo_54": 45.312529414423096,
+    "hypo_70": 29.312529414423096,
+    "hyper_300": 85.93776791700196,
+    "prolonged_250_120min": 40.5739055257437,
+    "recovery_250_to_180_180min": 57.14169975212138,
+    "suspend_below_70": 29.312529414423096
+   },
+   "glucose_min": 99.3125294144231,
+   "glucose_max": 214.06223208299804,
+   "insulin_total_u": 23.667500000000004
+  },
+  "rppo/spaced_max": {
+   "sha256": "c3424d1aaf243028e737c15e5debbd8535b74e9c6cee9271458d408f78477a56",
+   "robustness": {
+    "hypo_54": 36.498286087413646,
+    "hypo_70": 20.498286087413646,
+    "hyper_300": 88.35883507873785,
+    "prolonged_250_120min": 55.370137921474395,
+    "recovery_250_to_180_180min": 71.8553144086562,
+    "suspend_below_70": 20.498286087413646
+   },
+   "glucose_min": 90.49828608741365,
+   "glucose_max": 211.64116492126215,
+   "insulin_total_u": 20.505000000000003
+  },
+  "rppo/fractional": {
+   "sha256": "aec9e4a6e34f7fb3c4e2161a0731424dcabeb4714c066f5b12b504abdcd280e3",
+   "robustness": {
+    "hypo_54": 37.32707131638236,
+    "hypo_70": 21.32707131638236,
+    "hyper_300": 98.30228449886212,
+    "prolonged_250_120min": 69.43991907871995,
+    "recovery_250_to_180_180min": 48.30228449886212,
+    "suspend_below_70": 21.32707131638236
+   },
+   "glucose_min": 91.32707131638236,
+   "glucose_max": 201.69771550113788,
+   "insulin_total_u": 18.865000000000002
+  },
+  "ppo/fasting": {
+   "sha256": "cf4fb2f863b639bd7049ccfbab84784224e4f06be03869b1e3739e84b6dac222",
+   "robustness": {
+    "hypo_54": 51.092611181246724,
+    "hypo_70": 35.092611181246724,
+    "hyper_300": 150.98,
+    "prolonged_250_120min": 106.7592040443341,
+    "recovery_250_to_180_180min": 100.97999999999999,
+    "suspend_below_70": 35.092611181246724
+   },
+   "glucose_min": 105.09261118124672,
+   "glucose_max": 149.02,
+   "insulin_total_u": 16.3775
+  },
+  "ppo/readme": {
+   "sha256": "afcb1049db57b8b52432efbf45e09071c54200663d3d23cb7410fcb3b542275c",
+   "robustness": {
+    "hypo_54": 29.995244146710334,
+    "hypo_70": 13.995244146710334,
+    "hyper_300": 73.71537671598477,
+    "prolonged_250_120min": 52.02189454272843,
+    "recovery_250_to_180_180min": 29.737846037766246,
+    "suspend_below_70": 13.995244146710334
+   },
+   "glucose_min": 83.99524414671033,
+   "glucose_max": 226.28462328401523,
+   "insulin_total_u": 19.015
+  },
+  "ppo/rolling_limit": {
+   "sha256": "221a7a254cf67911e4fc77908950a0c33476dacf791eb4e3cdd71e6dcd5945ea",
+   "robustness": {
+    "hypo_54": 23.409874573039403,
+    "hypo_70": 7.409874573039403,
+    "hyper_300": -19.047249474399564,
+    "prolonged_250_120min": -14.14157643174957,
+    "recovery_250_to_180_180min": 3.266656946036477,
+    "suspend_below_70": 7.409874573039403
+   },
+   "glucose_min": 77.4098745730394,
+   "glucose_max": 319.04724947439956,
+   "insulin_total_u": 21.2425
+  },
+  "ppo/total_limit": {
+   "sha256": "33fe8e53f1fd95a73686c230cf88106dc39a309eccfe8d39f723280bda54fe4f",
+   "robustness": {
+    "hypo_54": 40.58636817714303,
+    "hypo_70": 24.58636817714303,
+    "hyper_300": 89.34497535393834,
+    "prolonged_250_120min": 47.75596490230146,
+    "recovery_250_to_180_180min": 67.97720057633913,
+    "suspend_below_70": 24.58636817714303
+   },
+   "glucose_min": 94.58636817714303,
+   "glucose_max": 210.65502464606166,
+   "insulin_total_u": 24.692500000000003
+  },
+  "ppo/spaced_max": {
+   "sha256": "59bcd2651f187a429bd1316eb61d47fc2c79eea913a533a162807f85f4795f59",
+   "robustness": {
+    "hypo_54": 34.41173115130317,
+    "hypo_70": 18.411731151303172,
+    "hyper_300": 90.66621673342314,
+    "prolonged_250_120min": 57.277646347607146,
+    "recovery_250_to_180_180min": 77.47287301428716,
+    "suspend_below_70": 18.411731151303172
+   },
+   "glucose_min": 88.41173115130317,
+   "glucose_max": 209.33378326657686,
+   "insulin_total_u": 21.1725
+  },
+  "ppo/fractional": {
+   "sha256": "5299d4db69f96aa61ab930a61d0396348c7466baaac9f63b2b9ca79d73721989",
+   "robustness": {
+    "hypo_54": 33.200432872213426,
+    "hypo_70": 17.200432872213426,
+    "hyper_300": 101.24362058022652,
+    "prolonged_250_120min": 70.60375459177229,
+    "recovery_250_to_180_180min": 52.14110118736966,
+    "suspend_below_70": 17.200432872213426
+   },
+   "glucose_min": 87.20043287221343,
+   "glucose_max": 198.75637941977348,
+   "insulin_total_u": 19.2325
+  },
+  "nominal-basal/fasting": {
+   "sha256": "aafd4ebe0370aa84e20bc2a58aa6c6ff1c272dd33e0d866f4cb041ac18d3b0b1",
+   "robustness": {
+    "hypo_54": 93.45818779645398,
+    "hypo_70": 77.45818779645398,
+    "hyper_300": 150.98,
+    "prolonged_250_120min": 101.07486435463542,
+    "recovery_250_to_180_180min": 100.97999999999999,
+    "suspend_below_70": 77.45818779645398
+   },
+   "glucose_min": 147.45818779645398,
+   "glucose_max": 149.02,
+   "insulin_total_u": 10.199999999999998
+  },
+  "nominal-basal/readme": {
+   "sha256": "673b4787bbe46e834cfe0f648cc668a7be921271642379a54ec1691a06516905",
+   "robustness": {
+    "hypo_54": 94.61494246470065,
+    "hypo_70": 78.61494246470065,
+    "hyper_300": 34.519049744011625,
+    "prolonged_250_120min": -7.721473848180267,
+    "recovery_250_to_180_180min": -13.953171772749727,
+    "suspend_below_70": 78.61494246470065
+   },
+   "glucose_min": 148.61494246470065,
+   "glucose_max": 265.4809502559884,
+   "insulin_total_u": 10.199999999999998
+  },
+  "nominal-basal/rolling_limit": {
+   "sha256": "7c92b8cef11584218463195f73479ff5de8e324a97f6c8b8349e840c73eb57f3",
+   "robustness": {
+    "hypo_54": 95.02000000000001,
+    "hypo_70": 79.02000000000001,
+    "hyper_300": -211.86258496254868,
+    "prolonged_250_120min": -245.13200724668866,
+    "recovery_250_to_180_180min": -247.17841947882215,
+    "suspend_below_70": 79.02000000000001
+   },
+   "glucose_min": 149.02,
+   "glucose_max": 511.8625849625487,
+   "insulin_total_u": 10.199999999999998
+  },
+  "nominal-basal/total_limit": {
+   "sha256": "241bf5a225d6cf28a54ebe317868b9565b610a83ed7dd47f89d438c4bb2f4955",
+   "robustness": {
+    "hypo_54": 95.02000000000001,
+    "hypo_70": 79.02000000000001,
+    "hyper_300": -222.18120632641455,
+    "prolonged_250_120min": -254.75638001890133,
+    "recovery_250_to_180_180min": -272.01985664141694,
+    "suspend_below_70": 79.02000000000001
+   },
+   "glucose_min": 149.02,
+   "glucose_max": 522.1812063264146,
+   "insulin_total_u": 10.199999999999998
+  },
+  "nominal-basal/spaced_max": {
+   "sha256": "c5698b15c5c1bb568fc58ad7e73191e10a844329dfe3615583476970114d014e",
+   "robustness": {
+    "hypo_54": 95.02000000000001,
+    "hypo_70": 79.02000000000001,
+    "hyper_300": -31.027689119246645,
+    "prolonged_250_120min": -68.71626774441478,
+    "recovery_250_to_180_180min": -72.3820802260712,
+    "suspend_below_70": 79.02000000000001
+   },
+   "glucose_min": 149.02,
+   "glucose_max": 331.02768911924665,
+   "insulin_total_u": 10.199999999999998
+  },
+  "nominal-basal/fractional": {
+   "sha256": "90d5f17e85e476f53f52c0536b4ae590649c7028b50b142c6e23466fadd28cfd",
+   "robustness": {
+    "hypo_54": 95.02000000000001,
+    "hypo_70": 79.02000000000001,
+    "hyper_300": 52.76026299169021,
+    "prolonged_250_120min": 8.767194890069419,
+    "recovery_250_to_180_180min": 2.7602629916902117,
+    "suspend_below_70": 79.02000000000001
+   },
+   "glucose_min": 149.02,
+   "glucose_max": 247.2397370083098,
+   "insulin_total_u": 10.199999999999998
+  }
+ }
+}

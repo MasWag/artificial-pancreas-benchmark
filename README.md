@@ -13,7 +13,8 @@ adversarial meal inputs chosen by a falsification tool. It provides:
 * a continuous-valued, constraint-aware random-sampling baseline (`apbench-random-falsify`);
 * a [FalCAuN](https://github.com/MasWag/FalCAuN) integration example ([documentation](examples/falcaun/README.md));
 * a [Ψ-TaLiRo](https://github.com/cpslab-asu/psy-taliro) integration example ([documentation](examples/psy-taliro/README.md));
-* an [stgem](https://github.com/stgem2/stgem) (OGAN) integration example ([documentation](examples/stgem/README.md)).
+* an [stgem](https://github.com/stgem2/stgem) (OGAN) integration example ([documentation](examples/stgem/README.md));
+* a [ConBO-LS](https://github.com/cpslab-asu/ConBO) integration example ([documentation](examples/conbo-ls/README.md)).
 
 The benchmark is intended for **evaluating testing tools**, not for clinical
 validation. The controllers are not medical devices. The reference falsification
