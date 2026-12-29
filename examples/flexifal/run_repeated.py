@@ -104,9 +104,11 @@ def main() -> int:
     parser.add_argument("--retrain", type=int, default=None,
                         help="maximum retraining rounds (default: enough rounds to use the simulation cap)")
     parser.add_argument("--ce", type=int, default=1)
-    parser.add_argument("--output-dir", type=Path, default=Path("results/flexifal-rppo-100"))
+    parser.add_argument("--output-dir", type=Path, default=None)
     parser.add_argument("--python", default=sys.executable)
     args = parser.parse_args()
+    if args.output_dir is None:
+        args.output_dir = Path(f"results/flexifal-{args.controller}-100")
 
     if args.max_simulations < 1 or args.initial_traj < 1 or args.ran_simu < 1 or args.ce < 1:
         parser.error("--max-simulations, --initial-traj, --ran-simu and --ce must be positive")

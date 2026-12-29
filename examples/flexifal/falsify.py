@@ -40,9 +40,11 @@ def main() -> int:
                         help="random seed for repeatable sampling (different seeds explore different candidates)")
     parser.add_argument("--max-simulations", type=int, default=100,
                         help="maximum SUT simulations per property (default: 100)")
-    parser.add_argument("--output-dir", type=Path, default=Path("results/flexifal-rppo-100"))
+    parser.add_argument("--output-dir", type=Path, default=None)
     parser.add_argument("--python", default=sys.executable, help="Python environment with apbench and FlexiFal dependencies")
     args = parser.parse_args()
+    if args.output_dir is None:
+        args.output_dir = Path(f"results/flexifal-{args.controller}-100")
     if args.initial_traj < 1 or args.ran_simu < 0 or args.ce < 1:
         parser.error("--initial-traj and --ce must be positive; --ran-simu must be non-negative")
     if args.retrain is not None and args.retrain < 1:
