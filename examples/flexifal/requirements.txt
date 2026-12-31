@@ -1,0 +1,2 @@
+# FlexiFal DTFal dependency not included in the benchmark's base lock file.
+scikit-learn==1.5.1
